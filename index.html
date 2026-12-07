@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaibhav Shejol — Software Engineer, Java &amp; Spring Boot | FinTech Systems</title>
+<meta name="description" content="Vaibhav Shejol is a Software Engineer with 2+ years building high-availability FinTech platforms across Cards, Payments and ATM Switch — Java 21, Spring Boot, Kafka, Microservices, Angular &amp; React.">
+<meta name="keywords" content="Vaibhav Shejol, Java Developer, Spring Boot Developer, Full Stack Developer, ISO 8583, ATM Switch, FinTech Engineer, Pune">
+<meta name="author" content="Vaibhav Shejol">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vaibhav Shejol — Software Engineer, Java &amp; Spring Boot">
+<meta property="og:description" content="Software Engineer building high-availability FinTech platforms across Cards, Payments and ATM Switch — Java 21, Spring Boot, Kafka, Microservices.">
+<meta property="og:image" content="./resource/photo\Vaibhav_Shejol_Photo.JPG">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ============================================================
+   0. DESIGN TOKENS
+   ============================================================ */
+:root{
+  --ink-950:#0B0F14;
+  --ink-900:#11161D;
+  --ink-850:#161D26;
+  --ink-800:#1B232D;
+  --line:#2A323D;
+  --line-soft:#1E2630;
+  --text-hi:#E8EDF2;
+  --text-lo:#8D98A6;
+  --text-faint:#5B6672;
+  --amber:#D8A24B;
+  --amber-hi:#EAC079;
+  --amber-dim:#8C6A34;
+  --amber-wash:rgba(216,162,75,0.09);
+  --danger:#C4644A;
+
+  --bg:var(--ink-950);
+  --surface:var(--ink-900);
+  --surface-2:var(--ink-850);
+  --border:var(--line);
+  --border-soft:var(--line-soft);
+  --fg:var(--text-hi);
+  --fg-muted:var(--text-lo);
+  --fg-faint:var(--text-faint);
+  --accent:var(--amber);
+  --accent-hi:var(--amber-hi);
+
+  --font-head:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+
+  --maxw:1180px;
+  --radius:3px;
+  --dur:0.5s;
+}
+
+:root[data-theme="light"]{
+  --bg:#EFF1F3;
+  --surface:#FFFFFF;
+  --surface-2:#E7EAED;
+  --border:#D3D8DC;
+  --border-soft:#E1E5E8;
+  --fg:#171B1F;
+  --fg-muted:#565F68;
+  --fg-faint:#88929B;
+  --accent:#A9781F;
+  --accent-hi:#8C6318;
+  --amber-wash:rgba(169,120,31,0.08);
+}
+
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#EFF1F3;
+    --surface:#FFFFFF;
+    --surface-2:#E7EAED;
+    --border:#D3D8DC;
+    --border-soft:#E1E5E8;
+    --fg:#171B1F;
+    --fg-muted:#565F68;
+    --fg-faint:#88929B;
+    --accent:#A9781F;
+    --accent-hi:#8C6318;
+    --amber-wash:rgba(169,120,31,0.08);
+  }
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+  transition:background 0.3s ease,color 0.3s ease;
+}
+
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+section{position:relative;padding:120px 0;border-bottom:1px solid var(--border-soft);}
+section:last-of-type{border-bottom:none;}
+
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:600;letter-spacing:-0.01em;line-height:1.15;color:var(--fg);}
+
+.mono{font-family:var(--font-mono);}
+
+.sec-head{margin-bottom:56px;max-width:640px;}
+.sec-num{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--accent);
+  margin-bottom:10px;
+  display:block;
+}
+.sec-title{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px;}
+.sec-desc{color:var(--fg-muted);font-size:16px;max-width:560px;}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+/* ============================================================
+   1. NAVIGATION
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border-soft);
+  transition:border-color 0.3s ease,background 0.3s ease;
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 32px;
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{
+  font-family:var(--font-mono);font-size:15px;font-weight:500;color:var(--fg);
+  display:flex;align-items:center;gap:8px;
+}
+.nav-brand .dot{width:7px;height:7px;background:var(--accent);border-radius:50%;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;gap:30px;}
+.nav-links a{
+  font-size:14px;color:var(--fg-muted);position:relative;padding:6px 0;
+  transition:color 0.2s ease;
+}
+.nav-links a:hover{color:var(--fg);}
+.nav-links a.active{color:var(--accent);}
+.nav-links a.active::after{
+  content:'';position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:var(--accent);
+}
+.nav-actions{display:flex;align-items:center;gap:14px;}
+.theme-toggle{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
+  background:transparent;color:var(--fg-muted);display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.2s ease,color 0.2s ease;font-size:14px;
+}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+.hamburger{
+  display:none;width:36px;height:36px;border:1px solid var(--border);background:transparent;
+  border-radius:50%;position:relative;color:var(--fg);
+}
+.hamburger span,.hamburger span::before,.hamburger span::after{
+  content:'';position:absolute;left:10px;width:16px;height:1.5px;background:currentColor;
+  transition:transform 0.25s ease,opacity 0.25s ease;
+}
+.hamburger span{top:17px;}
+.hamburger span::before{content:'';top:-5px;position:absolute;}
+.hamburger span::after{content:'';top:5px;position:absolute;}
+.hamburger.open span{background:transparent;}
+.hamburger.open span::before{transform:translateY(5px) rotate(45deg);}
+.hamburger.open span::after{transform:translateY(-5px) rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed;top:68px;left:0;right:0;bottom:0;z-index:999;
+  background:var(--bg);border-top:1px solid var(--border-soft);
+  display:flex;flex-direction:column;padding:20px 32px;gap:4px;
+  transform:translateY(-8px);opacity:0;pointer-events:none;
+  transition:transform 0.25s ease,opacity 0.25s ease;
+}
+.mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+.mobile-menu a{
+  padding:16px 0;font-size:17px;color:var(--fg);border-bottom:1px solid var(--border-soft);
+  font-family:var(--font-head);font-weight:500;
+}
+
+/* ============================================================
+   2. HERO
+   ============================================================ */
+.hero{
+  padding:168px 0 110px;border-bottom:1px solid var(--border-soft);
+  background-image:
+    linear-gradient(var(--border-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+  background-size:64px 64px;
+  background-position:center -1px;
+}
+.hero .wrap{
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:64px;align-items:center;
+}
+.hero-kicker{
+  font-family:var(--font-mono);font-size:13px;color:var(--accent);
+  display:flex;align-items:center;gap:10px;margin-bottom:22px;
+}
+.hero-kicker .bar{width:26px;height:1px;background:var(--accent);}
+.hero-photo-wrap{
+  width:104px;height:104px;border-radius:50%;overflow:hidden;
+  border:1px solid var(--border);box-shadow:0 0 0 6px var(--amber-wash);
+  margin-bottom:28px;flex-shrink:0;
+}
+.hero-photo-wrap img{width:100%;height:100%;object-fit:cover;}
+.hero-name{font-size:clamp(38px,5.4vw,58px);margin-bottom:10px;}
+.hero-role{
+  font-size:clamp(17px,2vw,21px);color:var(--fg-muted);font-family:var(--font-head);
+  font-weight:500;margin-bottom:22px;min-height:1.6em;
+}
+.hero-role .cursor{color:var(--accent);}
+.hero-summary{
+  color:var(--fg-muted);font-size:16.5px;max-width:520px;margin-bottom:36px;
+}
+.hero-summary strong{color:var(--fg);font-weight:600;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 24px;
+  border-radius:var(--radius);font-size:14.5px;font-weight:500;font-family:var(--font-body);
+  border:1px solid transparent;transition:transform 0.15s ease,border-color 0.2s ease,background 0.2s ease,color 0.2s ease;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--accent);color:var(--ink-950);}
+.btn-primary:hover{background:var(--accent-hi);}
+.btn-ghost{border-color:var(--border);color:var(--fg);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+.hero-stats{display:flex;gap:38px;}
+.stat-num{font-family:var(--font-mono);font-size:26px;color:var(--accent);font-weight:500;}
+.stat-label{font-size:12.5px;color:var(--fg-faint);margin-top:4px;}
+
+.hero-panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;
+}
+.hero-panel-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;border-bottom:1px solid var(--border-soft);
+  font-family:var(--font-mono);font-size:12px;color:var(--fg-faint);
+}
+.hero-panel-bar .dots{display:flex;gap:6px;}
+.hero-panel-bar .dots span{width:7px;height:7px;border-radius:50%;background:var(--border);}
+.hero-panel-body{padding:22px 20px;font-family:var(--font-mono);font-size:13px;}
+.readout-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--border-soft);color:var(--fg-muted);}
+.readout-line:last-child{border-bottom:none;}
+.readout-line .val{color:var(--fg);}
+.readout-line .val.ok{color:#7CB48F;}
+.panel-tags{display:flex;flex-wrap:wrap;gap:7px;padding:16px 20px 20px;border-top:1px solid var(--border-soft);}
+.panel-tag{
+  font-family:var(--font-mono);font-size:11.5px;color:var(--fg-muted);
+  border:1px solid var(--border);padding:5px 10px;border-radius:2px;
+}
+
+/* ============================================================
+   3. SHARED: reveal / badges / tags
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:9px;}
+.tag{
+  font-family:var(--font-mono);font-size:12.5px;color:var(--fg-muted);
+  border:1px solid var(--border);padding:6px 12px;border-radius:2px;
+  transition:border-color 0.2s ease,color 0.2s ease;
+}
+.tag:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ============================================================
+   4. ABOUT
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:70px;}
+.about-body p{color:var(--fg-muted);margin-bottom:18px;font-size:16px;}
+.about-body strong{color:var(--fg);font-weight:600;}
+.about-side{border-left:1px solid var(--border);padding-left:32px;}
+.about-side-item{margin-bottom:28px;}
+.about-side-label{font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-bottom:8px;}
+.about-side-val{font-size:15px;color:var(--fg-muted);line-height:1.5;}
+
+/* ============================================================
+   5. EXPERIENCE
+   ============================================================ */
+.timeline{position:relative;padding-left:32px;border-left:1px solid var(--border);}
+.tl-item{position:relative;padding-bottom:44px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{
+  position:absolute;left:-37px;top:4px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);
+}
+.tl-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px;}
+.tl-role{font-size:21px;font-family:var(--font-head);}
+.tl-period{font-family:var(--font-mono);font-size:12.5px;color:var(--accent);border:1px solid var(--border);padding:4px 10px;border-radius:2px;white-space:nowrap;}
+.tl-org{color:var(--fg-muted);font-size:14.5px;margin-bottom:16px;}
+.tl-org i{color:var(--accent);margin-right:6px;}
+.tl-list{margin-bottom:18px;}
+.tl-list li{
+  position:relative;padding-left:18px;color:var(--fg-muted);font-size:15px;margin-bottom:10px;line-height:1.55;
+}
+.tl-list li::before{content:'—';position:absolute;left:0;color:var(--fg-faint);}
+
+/* ============================================================
+   6. SKILLS
+   ============================================================ */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border-soft);border:1px solid var(--border-soft);}
+.skill-cell{background:var(--bg);padding:26px 28px;}
+.skill-cell-title{
+  font-family:var(--font-mono);font-size:12.5px;color:var(--fg-faint);
+  margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border-soft);
+}
+
+/* ============================================================
+   7. PROJECTS
+   ============================================================ */
+.project{
+  border:1px solid var(--border);border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.project:last-child{margin-bottom:0;}
+.project-head{
+  padding:22px 28px;border-bottom:1px solid var(--border-soft);
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;
+  background:var(--surface);
+}
+.project-name{font-size:23px;font-family:var(--font-head);}
+.project-domain{font-family:var(--font-mono);font-size:12px;color:var(--accent);}
+.project-desc{padding:20px 28px 0;color:var(--fg-muted);font-size:15.5px;max-width:760px;}
+.project-body{padding:20px 28px 28px;display:grid;grid-template-columns:1fr;gap:8px;}
+.project-body li{
+  position:relative;padding-left:18px;color:var(--fg-muted);font-size:15px;line-height:1.55;
+}
+.project-body li::before{content:'—';position:absolute;left:0;color:var(--fg-faint);}
+.project-tags{padding:0 28px 26px;}
+
+/* ============================================================
+   8. EDUCATION
+   ============================================================ */
+.edu-card{
+  border:1px solid var(--border);border-radius:var(--radius);padding:28px 30px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start;
+}
+.edu-degree{font-size:20px;font-family:var(--font-head);margin-bottom:8px;}
+.edu-org{color:var(--fg-muted);font-size:15px;}
+.edu-meta{text-align:right;font-family:var(--font-mono);font-size:13px;color:var(--fg-faint);}
+.edu-meta .cgpa{color:var(--accent);display:block;margin-top:4px;}
+
+/* ============================================================
+   9. EXPERTISE
+   ============================================================ */
+.expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-soft);border:1px solid var(--border-soft);}
+.expertise-cell{background:var(--bg);padding:26px 24px;}
+.expertise-cell i{color:var(--accent);font-size:18px;margin-bottom:14px;display:block;}
+.expertise-cell h4{font-size:15.5px;margin-bottom:8px;}
+.expertise-cell p{font-size:13.5px;color:var(--fg-muted);line-height:1.5;}
+
+/* ============================================================
+   10. JOURNEY
+   ============================================================ */
+.journey{position:relative;padding-left:32px;border-left:1px solid var(--border);}
+.j-item{position:relative;padding-bottom:38px;}
+.j-item:last-child{padding-bottom:0;}
+.j-dot{position:absolute;left:-37px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--accent);}
+.j-year{font-family:var(--font-mono);font-size:12.5px;color:var(--accent);margin-bottom:6px;}
+.j-title{font-size:17px;font-family:var(--font-head);margin-bottom:4px;}
+.j-desc{font-size:14.5px;color:var(--fg-muted);max-width:560px;}
+
+/* ============================================================
+   11. CONTACT
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.contact-card{
+  border:1px solid var(--border);border-radius:var(--radius);padding:26px;
+  display:flex;align-items:center;gap:16px;transition:border-color 0.2s ease;
+}
+.contact-card:hover{border-color:var(--accent);}
+.contact-icon{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;
+}
+.contact-label{font-family:var(--font-mono);font-size:11.5px;color:var(--fg-faint);margin-bottom:4px;}
+.contact-val{font-size:15px;color:var(--fg);}
+
+/* ============================================================
+   12. FOOTER
+   ============================================================ */
+footer{padding:40px 0;}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;}
+.footer-name{font-family:var(--font-mono);font-size:13.5px;color:var(--fg-muted);}
+.footer-name strong{color:var(--fg);}
+.footer-social{display:flex;gap:16px;}
+.footer-social a{color:var(--fg-faint);font-size:16px;transition:color 0.2s ease;}
+.footer-social a:hover{color:var(--accent);}
+
+/* back to top */
+.to-top{
+  position:fixed;bottom:26px;right:26px;width:44px;height:44px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);color:var(--fg);
+  display:flex;align-items:center;justify-content:center;z-index:900;
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity 0.25s ease,transform 0.25s ease,border-color 0.2s ease;
+}
+.to-top.show{opacity:1;transform:none;pointer-events:auto;}
+.to-top:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ============================================================
+   13. RESPONSIVE
+   ============================================================ */
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:48px;}
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .about-side{border-left:none;padding-left:0;border-top:1px solid var(--border);padding-top:28px;}
+  .skills-grid{grid-template-columns:1fr;}
+  .expertise-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+}
+@media (max-width:720px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  section{padding:80px 0;}
+  .hero{padding:140px 0 70px;}
+  .wrap{padding:0 22px;}
+  .expertise-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:26px;flex-wrap:wrap;}
+  .tl-head{flex-direction:column;align-items:flex-start;}
+  .project-head{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand"><span class="dot"></span>VAIBHAV.SHEJOL</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light theme">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="hero-kicker"><span class="bar"></span>SOFTWARE ENGINEER · PUNE, INDIA</div>
+
+      <!-- Replace the src below with your hosted profile image URL -->
+      <!-- <div class="hero-photo-wrap">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%2311161D'/%3E%3Ctext x='50%25' y='53%25' font-family='monospace' font-size='58' fill='%23D8A24B' text-anchor='middle' dominant-baseline='middle'%3EVS%3C/text%3E%3C/svg%3E"
+             alt="Vaibhav Shejol" id="profilePhoto">
+      </div> -->
+      <div class="hero-photo-wrap">
+        <img src="./resource/photo\Vaibhav_Shejol_Photo.JPG"
+             alt="Vaibhav Shejol" id="profilePhoto">
+      </div>
+
+      <h1 class="hero-name">Vaibhav Shejol</h1>
+      <div class="hero-role"><span id="roleText"></span><span class="cursor">_</span></div>
+
+      <p class="hero-summary">
+        I build <strong>high-availability, mission-critical FinTech platforms</strong> across the Cards, Payments and
+        ATM Switch domain — Java 8/21 and Spring Boot on the backend, Angular and React on the front end, with Kafka
+        driving the event-driven core. 2+ years shipping production systems that move real money reliably.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#experience" class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i> View my experience</a>
+        <a href="#contact" class="btn btn-ghost">Contact me</a>
+        <!-- Place resume.pdf beside index.html to enable this download -->
+        <a href="./resource/resume/Vaibhav_Shejol_Resume.pdf" class="btn btn-ghost" download><i class="fa-solid fa-download"></i> Resume</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><div class="stat-num mono">2+</div><div class="stat-label">Years experience</div></div>
+        <div><div class="stat-num mono">2</div><div class="stat-label">Production platforms</div></div>
+        <div><div class="stat-num mono">3</div><div class="stat-label">FinTech domains</div></div>
+      </div>
+    </div>
+
+    <div class="hero-panel" aria-hidden="true">
+      <div class="hero-panel-bar">
+        <span>System.Status</span>
+        <div class="dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="hero-panel-body">
+        <div class="readout-line"><span>Role</span><span class="val">Software Engineer</span></div>
+        <div class="readout-line"><span>Focus</span><span class="val">Cards · Payments · Switch</span></div>
+        <div class="readout-line"><span>Runtime</span><span class="val">Java 8/21 / Spring Boot</span></div>
+        <div class="readout-line"><span>Messaging</span><span class="val">ISO 8583 · Kafka</span></div>
+        <div class="readout-line"><span>Uptime_focus</span><span class="val ok">High Availability</span></div>
+      </div>
+      <div class="panel-tags">
+        <span class="panel-tag">Java</span>
+        <span class="panel-tag">Spring Boot</span>
+        <span class="panel-tag">Microservices</span>
+        <span class="panel-tag">MySQL</span>
+        <span class="panel-tag">Hibernate</span>
+        <span class="panel-tag">JPA</span>
+        <span class="panel-tag">Angular</span>
+        <span class="panel-tag">React</span>
+        <span class="panel-tag">Kafka</span>
+        <span class="panel-tag">Redis</span>
+        <span class="panel-tag">AWS</span>
+        <span class="panel-tag">Azure</span>
+        <span class="panel-tag">Acquirer</span>
+        <span class="panel-tag">Issuer</span>
+        <span class="panel-tag">ATM</span>
+        <span class="panel-tag">POS</span>
+        <span class="panel-tag">HSM</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="sec-num mono">01</span>
+        <h2 class="sec-title" style="margin-bottom:28px;">About</h2>
+        <div class="about-body">
+          <p>
+            I'm a <strong>Software Engineer and Java full stack developer</strong> based in Pune, India, with
+            2+ years of experience building systems where downtime isn't an option — production platforms in the
+            Cards, Payments and ATM Switch space that route and process real financial transactions.
+          </p>
+          <p>
+            My day-to-day centers on <strong>Java (8 and 21) and Spring Boot</strong>, designing microservices and
+            REST APIs, and increasingly <strong>GraphQL</strong> for flexible data delivery to modern front ends.
+            On the messaging side, I work with <strong>Kafka and event-driven architecture</strong> to keep
+            distributed services in sync without tight coupling — and on the domain side, with
+            <strong>ISO 8583 transaction processing</strong>, the message format that underpins ATM and card
+            switching worldwide.
+          </p>
+          <p>
+            I'm full stack by necessity as much as interest: I've built configuration and admin interfaces in
+            <strong>Angular</strong> and dynamic, GraphQL-backed views in <strong>React</strong>, alongside SQL
+            databases (<strong>MySQL, PostgreSQL</strong>) and CI/CD pipelines (<strong>Git, Jenkins, GitHub
+            Actions, Docker</strong>) that get that code to production safely. I work in Agile Scrum with
+            distributed, cross-functional teams, and I'm equally comfortable writing a hotfix under pressure as
+            I am designing a new service from scratch.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-side reveal">
+        <div class="about-side-item">
+          <div class="about-side-label">BASED IN</div>
+          <div class="about-side-val">Pune, Maharashtra, India</div>
+        </div>
+        <div class="about-side-item">
+          <div class="about-side-label">CORE STACK</div>
+          <div class="about-side-val">Java 21 · Spring Boot · Kafka · Angular · React · PostgreSQL</div>
+        </div>
+        <div class="about-side-item">
+          <div class="about-side-label">DOMAIN DEPTH</div>
+          <div class="about-side-val">Cards · Payments · ATM Switch · ISO 8583 · ISO 20022 · HSM</div>
+        </div>
+        <div class="about-side-item">
+          <div class="about-side-label">WAY OF WORKING</div>
+          <div class="about-side-val">Agile Scrum, SAFe delivery, distributed cross-functional teams</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE
+     ============================================================ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">02</span>
+      <h2 class="sec-title">Experience</h2>
+      <p class="sec-desc">Where I've built and shipped production FinTech systems.</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-head">
+          <h3 class="tl-role">Software Engineer</h3>
+          <span class="tl-period mono">June 2024 — Present</span>
+        </div>
+        <div class="tl-org"><i class="fa-solid fa-building"></i>BNT Soft Pvt. Ltd., Pune</div>
+        <ul class="tl-list">
+          <li>Design, develop and maintain Java 21 / Spring Boot microservices and REST APIs for high-availability, mission-critical payments and card issuance and acquiring platforms, in a scaled Agile (SAFe) delivery model.</li>
+          <li>Collaborate with distributed, cross-functional teams across sprint planning, execution and production support to deliver features, resolve defects and uphold enterprise reliability standards.</li>
+          <li>Drive CI/CD automation with Git, Jenkins and GitHub Actions, plus Docker containerization and secure coding (SAST/DAST/SCA) for continuous delivery improvements.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span>
+          <span class="tag">SAFe / Agile</span><span class="tag">CI/CD</span><span class="tag">Docker</span>
+          <span class="tag">SAST/DAST/SCA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     ============================================================ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">03</span>
+      <h2 class="sec-title">Technical skills</h2>
+      <p class="sec-desc">Grouped by where each technology sits in the stack — not scored, just what I actively work with.</p>
+    </div>
+
+    <div class="skills-grid reveal">
+      <div class="skill-cell">
+        <div class="skill-cell-title">Languages</div>
+        <div class="tag-row">
+          <span class="tag">Java 8</span><span class="tag">Java 21</span><span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span><span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-title">Backend</div>
+        <div class="tag-row">
+          <span class="tag">Spring Boot</span><span class="tag">Spring Framework</span><span class="tag">Spring Integration</span>
+          <span class="tag">REST APIs</span><span class="tag">GraphQL</span><span class="tag">Microservices</span>
+          <span class="tag">Event-Driven Architecture</span><span class="tag">Kafka</span><span class="tag">Quarkus</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-title">Frontend</div>
+        <div class="tag-row">
+          <span class="tag">Angular</span><span class="tag">React</span><span class="tag">HTML5</span>
+          <span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-title">Databases</div>
+        <div class="tag-row">
+          <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">PgBouncer</span>
+          <span class="tag">Hibernate / JPA</span><span class="tag">QueryDSL</span><span class="tag">Flyway</span>
+          <span class="tag">Liquibase</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-title">DevOps &amp; tools</div>
+        <div class="tag-row">
+          <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Bitbucket</span>
+          <span class="tag">Maven</span><span class="tag">Gradle</span><span class="tag">Jenkins</span>
+          <span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
+          <span class="tag">SAST</span><span class="tag">DAST</span><span class="tag">SCA</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-title">Cloud</div>
+        <div class="tag-row">
+          <span class="tag">Azure Cloud</span><span class="tag">AWS Cloud</span><span class="tag">Kubernetes</span>
+          <span class="tag">Spring Cloud</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-title">AI-assisted development</div>
+        <div class="tag-row">
+          <span class="tag">Prompt Engineering</span><span class="tag">Cursor</span><span class="tag">Cloud Console</span>
+          <span class="tag">GitHub Copilot</span><span class="tag">GPT-4o / LLM APIs</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-title">FinTech domain</div>
+        <div class="tag-row">
+          <span class="tag">Cards</span><span class="tag">Payments</span><span class="tag">Switch</span>
+          <span class="tag">ATM</span><span class="tag">HSM</span><span class="tag">Visa APIs</span>
+          <span class="tag">ISO 8583</span><span class="tag">ISO 20022</span><span class="tag">High Availability</span>
+          <span class="tag">Distributed Systems</span>
+        </div>
+      </div>
+      <div class="skill-cell" style="grid-column:1 / -1;">
+        <div class="skill-cell-title">Other tools &amp; practices</div>
+        <div class="tag-row">
+          <span class="tag">jLink</span><span class="tag">OpenSSL</span><span class="tag">Twilio</span>
+          <span class="tag">Eureka</span><span class="tag">Consul</span><span class="tag">Keycloak</span>
+          <span class="tag">Apache POI</span><span class="tag">SonarQube</span><span class="tag">k6</span>
+          <span class="tag">Hazelcast</span><span class="tag">Redis</span><span class="tag">Jira</span>
+          <span class="tag">Confluence</span><span class="tag">JUnit</span><span class="tag">Agile Scrum</span>
+          <span class="tag">SDLC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECTS
+     ============================================================ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">04</span>
+      <h2 class="sec-title">Projects</h2>
+      <p class="sec-desc">Two production platforms that account for most of my hands-on depth in payments engineering.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="project">
+        <div class="project-head">
+          <h3 class="project-name">ATM Switch</h3>
+          <span class="project-domain mono">ATM · Card Switching · ISO 8583</span>
+        </div>
+        <p class="project-desc">
+          An enterprise ATM and payment switching platform routing transactions between ATMs, Core Banking, HSMs
+          and processors via ISO 8583.
+        </p>
+        <ul class="project-body">
+          <li>Implemented ISO 8583 transaction processing using jPOS — message parsing, validation, packing/unpacking and conversion to an internal format, supporting event-driven transaction flows.</li>
+          <li>Built transaction orchestration with Spring Integration, managing Transaction ID, STAN, RRN and Correlation ID generation; routed requests to HSMs for PIN translation and to processors for payment processing.</li>
+          <li>Implemented pre-authorization support for cash-deposit transactions.</li>
+          <li>Resolved a critical auto-reversal production issue, ensuring reliable transaction processing and recovery.</li>
+          <li>Delivered critical production fixes, including a DST-related Transaction ID generation hotfix and 90-day transaction log retention for compliance; used Hazelcast for distributed caching and high availability, and Liquibase for database schema versioning.</li>
+          <li>Built an Angular-based switch-configuration UI enabling new API and configuration changes without requiring code changes.</li>
+          <li>Developed the Tango Simulator for switch API testing, reducing reliance on external Versa test licenses.</li>
+          <li>Deployed and tested applications on the AWS Rimmer environment using Amazon EKS, ECR and kubectl.</li>
+        </ul>
+        <div class="project-tags">
+          <div class="tag-row">
+            <span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Spring Integration</span>
+            <span class="tag">ISO 8583</span><span class="tag">jPOS</span><span class="tag">Hazelcast</span>
+            <span class="tag">Hibernate / JPA</span><span class="tag">QueryDSL</span><span class="tag">Angular</span>
+            <span class="tag">MySQL</span><span class="tag">Gradle</span><span class="tag">JUnit</span>
+            <span class="tag">Liquibase</span><span class="tag">Keycloak</span><span class="tag">Docker</span>
+            <span class="tag">Git</span><span class="tag">Jenkins</span><span class="tag">CI/CD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3 class="project-name">NimbusPay</h3>
+          <span class="project-domain mono">Card Issuance · Cloud-Native</span>
+        </div>
+        <p class="project-desc">
+          A cloud-native, cloud-agnostic card issuance platform managing the full card lifecycle on a modular
+          microservices architecture, with secure identity and Visa API integrations.
+        </p>
+        <ul class="project-body">
+          <li>Developed secure and scalable microservices using Spring Boot and Quarkus, exposing REST APIs for card issuance, activation, KYC processing, customer/profile management and transaction tracking; integrated GraphQL to serve dynamic frontend data through React components.</li>
+          <li>Implemented Hibernate/JPA with PostgreSQL and designed modular services following microservices architecture principles; leveraged Redis caching and Consul/Eureka for service discovery and load balancing to improve application performance and scalability.</li>
+          <li>Integrated Visa Foreign Exchange APIs for real-time currency conversion, secured communication using OpenSSL, and followed PCI compliance best practices across the platform.</li>
+          <li>Implemented secure authentication and role-based access control using Microsoft Entra ID; integrated with cloud and external services such as Twilio and Azure Services, and incorporated GPT-4o for conversational data and document collection.</li>
+          <li>Automated CI/CD using GitHub Actions and used jLink for custom JRE packaging to optimize deployment size and performance.</li>
+        </ul>
+        <div class="project-tags">
+          <div class="tag-row">
+            <span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Quarkus</span>
+            <span class="tag">Hibernate / JPA</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
+            <span class="tag">Gradle</span><span class="tag">JUnit</span><span class="tag">Flyway</span>
+            <span class="tag">GraphQL</span><span class="tag">Visa API</span><span class="tag">OpenSSL</span>
+            <span class="tag">Microservices</span><span class="tag">Consul</span><span class="tag">Redis</span>
+            <span class="tag">Eureka</span><span class="tag">Microsoft Entra ID</span><span class="tag">Azure</span>
+            <span class="tag">Twilio</span><span class="tag">Docker</span><span class="tag">Git</span>
+            <span class="tag">GitHub Actions</span><span class="tag">CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION
+     ============================================================ -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">05</span>
+      <h2 class="sec-title">Education</h2>
+    </div>
+
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">Bachelor of Engineering, Information Technology</div>
+        <div class="edu-org">Amravati University</div>
+      </div>
+      <div class="edu-meta">
+        2023
+        <span class="cgpa">CGPA: 6.64 / 10</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROFESSIONAL EXPERTISE
+     ============================================================ -->
+<section id="expertise">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">06</span>
+      <h2 class="sec-title">Areas of practical expertise</h2>
+      <p class="sec-desc">The technical territory I've actually built in, not just read about.</p>
+    </div>
+
+    <div class="expertise-grid reveal">
+      <div class="expertise-cell">
+        <i class="fa-solid fa-diagram-project"></i>
+        <h4>Microservices &amp; REST/GraphQL APIs</h4>
+        <p>Designing and running services with Spring Boot and Quarkus across two production platforms.</p>
+      </div>
+      <div class="expertise-cell">
+        <i class="fa-solid fa-credit-card"></i>
+        <h4>Card &amp; payment systems</h4>
+        <p>ISO 8583 transaction processing, card issuance, KYC and activation flows.</p>
+      </div>
+      <div class="expertise-cell">
+        <i class="fa-solid fa-tower-broadcast"></i>
+        <h4>ATM switching &amp; HSM integration</h4>
+        <p>Transaction routing between ATMs, Core Banking, HSMs and processors via jPOS.</p>
+      </div>
+      <div class="expertise-cell">
+        <i class="fa-solid fa-bolt"></i>
+        <h4>Event-driven architecture</h4>
+        <p>Kafka-based messaging supporting asynchronous, decoupled transaction flows.</p>
+      </div>
+      <div class="expertise-cell">
+        <i class="fa-solid fa-database"></i>
+        <h4>Database engineering</h4>
+        <p>Hibernate/JPA and QueryDSL over MySQL and PostgreSQL, with Flyway/Liquibase migrations.</p>
+      </div>
+      <div class="expertise-cell">
+        <i class="fa-solid fa-infinity"></i>
+        <h4>CI/CD &amp; secure delivery</h4>
+        <p>Jenkins and GitHub Actions pipelines with Docker, SAST, DAST and SCA scanning.</p>
+      </div>
+      <div class="expertise-cell">
+        <i class="fa-solid fa-cloud"></i>
+        <h4>Cloud deployment</h4>
+        <p>AWS (EKS, ECR) and Azure services, with Kubernetes and Spring Cloud.</p>
+      </div>
+      <div class="expertise-cell">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h4>Identity &amp; compliance</h4>
+        <p>Keycloak and Microsoft Entra ID authentication, OpenSSL, and PCI-aligned practices.</p>
+      </div>
+      <div class="expertise-cell">
+        <i class="fa-solid fa-robot"></i>
+        <h4>AI-assisted engineering</h4>
+        <p>Copilot, Cursor and GPT-4o integration for both dev workflow and product features.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CAREER JOURNEY
+     ============================================================ -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">07</span>
+      <h2 class="sec-title">Career journey</h2>
+    </div>
+
+    <div class="journey reveal">
+      <div class="j-item">
+        <span class="j-dot"></span>
+        <div class="j-year mono">2023</div>
+        <div class="j-title">B.E. in Information Technology</div>
+        <div class="j-desc">Graduated from Amravati University, laying the groundwork in software fundamentals.</div>
+      </div>
+      <div class="j-item">
+        <span class="j-dot"></span>
+        <div class="j-year mono">June 2024</div>
+        <div class="j-title">Joined BNT Soft Pvt. Ltd. as Software Engineer</div>
+        <div class="j-desc">Started building Java 21 / Spring Boot microservices for card issuance and acquiring platforms.</div>
+      </div>
+      <div class="j-item">
+        <span class="j-dot"></span>
+        <div class="j-year mono">ATM Switch</div>
+        <div class="j-title">Built ISO 8583 transaction processing with jPOS</div>
+        <div class="j-desc">Owned orchestration, HSM routing, and shipped critical production reliability fixes.</div>
+      </div>
+      <div class="j-item">
+        <span class="j-dot"></span>
+        <div class="j-year mono">NimbusPay</div>
+        <div class="j-title">Delivered a cloud-native card issuance platform</div>
+        <div class="j-desc">Spring Boot, Quarkus, GraphQL and Visa API integration across a modular microservices stack.</div>
+      </div>
+      <div class="j-item">
+        <span class="j-dot"></span>
+        <div class="j-year mono">Now</div>
+        <div class="j-title">Java 21 / Spring Boot at scale</div>
+        <div class="j-desc">Delivering in a scaled Agile (SAFe) model, with CI/CD automation and secure coding practices.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">08</span>
+      <h2 class="sec-title">Get in touch</h2>
+      <p class="sec-desc">Open to conversations about backend engineering, payments and FinTech systems.</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <a class="contact-card" href="mailto:vaibhavshejol.work@gmail.com">
+        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div>
+          <div class="contact-label">EMAIL</div>
+          <div class="contact-val">vaibhavshejol.work@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-card" href="tel:+917498260558">
+        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <div class="contact-label">PHONE</div>
+          <div class="contact-val">+91 74982 60558</div>
+        </div>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/vaibhav-shejol" target="_blank" rel="noopener">
+        <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+        <div>
+          <div class="contact-label">LINKEDIN</div>
+          <div class="contact-val">linkedin.com/in/vaibhav-shejol</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <div class="contact-label">LOCATION</div>
+          <div class="contact-val">Pune, Maharashtra, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-name"><strong>Vaibhav Shejol</strong> — Software Engineer, Java Full Stack Developer · &copy; <span id="year"></span></div>
+    <div class="footer-social">
+      <a href="mailto:vaibhavshejol.work@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://linkedin.com/in/vaibhav-shejol" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Theme toggle ---------- */
+  var root = document.documentElement;
+  var themeToggle = document.getElementById('themeToggle');
+  var themeIcon = document.getElementById('themeIcon');
+
+  function systemPrefersDark(){
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function applyIcon(theme){
+    themeIcon.className = theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  }
+  function setTheme(theme){
+    root.setAttribute('data-theme', theme);
+    try{ localStorage.setItem('vs-theme', theme); }catch(e){}
+    applyIcon(theme);
+  }
+
+  var saved;
+  try{ saved = localStorage.getItem('vs-theme'); }catch(e){ saved = null; }
+  if(saved === 'light' || saved === 'dark'){
+    setTheme(saved);
+  } else {
+    applyIcon(systemPrefersDark() ? 'dark' : 'light');
+  }
+
+  themeToggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme');
+    if(!current){ current = systemPrefersDark() ? 'dark' : 'light'; }
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ---------- Mobile menu ---------- */
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  function closeMenu(){
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded','false');
+    mobileMenu.classList.remove('open');
+  }
+  hamburger.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMenu);
+  });
+
+  /* ---------- Active nav link on scroll ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#navLinks a'));
+  function onScrollSpy(){
+    var y = window.scrollY + 120;
+    var current = null;
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= y){ current = sec.id; }
+    });
+    navLinks.forEach(function(link){
+      var match = link.getAttribute('href') === '#' + current;
+      link.classList.toggle('active', match);
+    });
+  }
+  window.addEventListener('scroll', onScrollSpy, {passive:true});
+  onScrollSpy();
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior: reducedMotion() ? 'auto' : 'smooth'});
+  });
+
+  /* ---------- Reduced motion helper ---------- */
+  function reducedMotion(){
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reducedMotion()){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- Hero role typing ---------- */
+  var roles = [
+    'Java Developer',
+    'Spring Boot Engineer',
+    'Full Stack Developer',
+    'FinTech Systems Builder'
+  ];
+  var roleEl = document.getElementById('roleText');
+  if(reducedMotion()){
+    roleEl.textContent = roles[0];
+  } else {
+    var ri = 0, ci = 0, deleting = false;
+    function tick(){
+      var word = roles[ri];
+      if(!deleting){
+        ci++;
+        roleEl.textContent = word.slice(0, ci);
+        if(ci === word.length){
+          deleting = true;
+          setTimeout(tick, 1800);
+          return;
+        }
+      } else {
+        ci--;
+        roleEl.textContent = word.slice(0, ci);
+        if(ci === 0){
+          deleting = false;
+          ri = (ri + 1) % roles.length;
+        }
+      }
+      setTimeout(tick, deleting ? 40 : 65);
+    }
+    tick();
+  }
+
+  /* ---------- Footer year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
